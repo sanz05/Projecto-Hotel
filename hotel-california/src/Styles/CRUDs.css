@@ -1,0 +1,251 @@
+.crud-container {
+  color: #f5f5f5;
+  min-height: 100vh;
+  padding: 2rem 3rem;
+  font-family: "Poppins", sans-serif;
+  margin-top: 70px;
+}
+
+.crud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-volver,
+.btn-agregar,
+.btn-guardar {
+  background-color: #9f7833;
+  border: none;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-volver:hover,
+.btn-agregar:hover,
+.btn-guardar:hover {
+  background-color: #c19b4a;
+}
+
+.form-nueva {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #9f7833;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.form-nueva input,
+.form-nueva textarea,
+.form-nueva select {
+  background: #2b2133;
+  color: #f5f5f5;
+  border: 1px solid #9f7833;
+  border-radius: 6px;
+  padding: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.crud-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.crud-tabla th {
+  background-color: #9f7833;
+  color: #1a1423;
+  padding: 0.8rem;
+  text-align: left;
+}
+
+.crud-tabla td {
+  padding: 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.crud-tabla tr:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.estado-disponible {
+  color: #78ff9f;
+  font-weight: bold;
+}
+
+.estado-ocupada {
+  color: #ff7070;
+  font-weight: bold;
+}
+
+.estado-mantenimiento {
+  color: #ffc94a;
+  font-weight: bold;
+}
+
+.acciones button {
+  background-color: transparent;
+  border: 1px solid #9f7833;
+  color: #f5f5f5;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  margin-right: 0.4rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.acciones button:hover {
+  background-color: #9f7833;
+  color: #1a1423;
+}
+
+/* ====== ACCIONES EN LA TABLA ====== */
+.crud-tabla td.acciones {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Botones de acción individuales */
+.crud-tabla .acciones button {
+  background-color: transparent;
+  color: #f1d28a; /* dorado */
+  border: 1px solid #f1d28a;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.25s ease;
+}
+
+.crud-tabla .acciones button:hover {
+  background-color: #f1d28a;
+  color: #1a0f0f; /* marrón oscuro */
+  transform: translateY(-2px);
+}
+
+/* Íconos ligeramente más destacados */
+.crud-tabla .acciones button svg,
+.crud-tabla .acciones button::before {
+  font-size: 1rem;
+}
+
+/* Diferenciamos cada acción con colores suaves */
+.crud-tabla .acciones button:nth-child(1) {
+  border-color: #f1d28a; /* editar */
+}
+.crud-tabla .acciones button:nth-child(2) {
+  border-color: #f1c25a; /* cambiar contraseña */
+}
+.crud-tabla .acciones button:nth-child(3) {
+  border-color: #f16363; /* eliminar */
+  color: #f16363;
+}
+.crud-tabla .acciones button:nth-child(3):hover {
+  background-color: #f16363;
+  color: #fff;
+}
+
+/* ===== MODAL DE CONTRASEÑA ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(10, 0, 3, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-box {
+  background-color: #1a0f0f;
+  border: 1px solid #f1d28a;
+  border-radius: 12px;
+  padding: 2rem;
+  width: 350px;
+  max-width: 90%;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(241, 210, 138, 0.2);
+}
+
+.modal-box h3 {
+  color: #f1d28a;
+  margin-bottom: 1rem;
+}
+
+.modal-box input {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #f1d28a;
+  margin: 1rem 0;
+  background: transparent;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn-guardar,
+.btn-cancelar {
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.btn-guardar {
+  background-color: #f1d28a;
+  color: #1a0f0f;
+}
+
+.btn-cancelar {
+  background-color: #2e1d1d;
+  color: #f1d28a;
+  border: 1px solid #f1d28a;
+}
+
+.btn-cancelar:hover {
+  background-color: #f1d28a;
+  color: #1a0f0f;
+}
+
+/* Centrar columna de Acciones (header y celdas) */
+.crud-tabla th:nth-last-child(1),
+.crud-tabla td.acciones {
+  text-align: center;
+}
+
+/* Asegurar ancho constante */
+.crud-tabla th:nth-last-child(1) {
+  width: 260px; /* podés ajustar si tenés más botones */
+}
